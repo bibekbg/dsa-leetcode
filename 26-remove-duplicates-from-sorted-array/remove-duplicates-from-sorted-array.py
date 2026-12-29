@@ -1,17 +1,14 @@
 class Solution:
     def removeDuplicates(self, nums: list[int]) -> int:
-        nw = sorted(nums)
-        new  = []
-        for i in range(len(nums)):
-           if nw[i] not in new :
-                new.append(nw[i])
-        nums[:] = new  
-        return len(new)
+        a = 0 
+        for i in range(1,len(nums)):
+            if nums[a]  != nums[i]:
+                a +=1
+                nums[a] = nums[i]
+        return a+1
 
-            
-             
 
-       
+
 
 
 
