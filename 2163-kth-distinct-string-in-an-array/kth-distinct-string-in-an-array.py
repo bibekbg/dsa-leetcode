@@ -1,8 +1,9 @@
 class Solution:
     def kthDistinct(self, arr, k):
-        for value in arr:
-            if arr.count(value) == 1:
+        c= Counter(arr)
+        for i in arr:
+            if c[i] == 1:
                 k -= 1
                 if k == 0:
-                    return value
+                    return i
         return ""
